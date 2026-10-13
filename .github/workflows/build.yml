@@ -29,4 +29,6 @@ jobs:
           name: Artifacts
           path: |
             mods/copychat/build/libs/
+            mods/day-counter-command/build/libs/
+            mods/playtime-enhanced/build/libs/
             mods/qommons/build/libs/

@@ -15,11 +15,13 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Supplier;
 
 public final class ConfigSpec {
 	private final String modId;
 	private final Path path;
 	private final Map<String, Entry<?>> entries = new LinkedHashMap<>();
+	private Supplier<Component> infoSupplier;
 
 	private ConfigSpec(String modId) {
 		if (!modId.matches("[a-z0-9_-]+")) {
@@ -47,6 +49,14 @@ public final class ConfigSpec {
 
 	public Component displayName() {
 		return Component.translatableWithFallback(modId + ".name", readableName(modId));
+	}
+
+	public void setInfoSupplier(Supplier<Component> infoSupplier) {
+		this.infoSupplier = infoSupplier;
+	}
+
+	public Component infoLine() {
+		return infoSupplier == null ? null : infoSupplier.get();
 	}
 
 	public <T> Entry<T> define(String key, ConfigValue<T> value) {

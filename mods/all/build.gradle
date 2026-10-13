@@ -1,0 +1,25 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+loom {
+	runs {
+		configureEach {
+			it.getGenerateRunConfig().set(true)
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+	implementation "maven.modrinth:modmenu:${modmenu_version}"
+
+	// All mods in this repo, so the ":mods:all" run configuration launches them together.
+	// Add new mods to this list when they are added to settings.gradle.
+	implementation project(':mods:copychat')
+	implementation project(':mods:day-counter-command')
+	implementation project(':mods:playtime-enhanced')
+	implementation project(':mods:qommons')
+}

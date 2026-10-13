@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "playtime-enhanced",
+	"version": "${version}",
+	"name": "Playtime Enhanced",
+	"description": "Client-side /playtime-enhanced command with per-world, per-server and total statistics",
+	"authors": [
+		"Lugo_Sieben"
+	],
+	"contact": {
+		"homepage": "https://github.com/lugosieben/qorg-mods",
+		"sources": "https://github.com/lugosieben/qorg-mods",
+		"issues": "https://github.com/lugosieben/qorg-mods/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/playtime-enhanced/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"qorg.playtimeenhanced.PlaytimeEnhanced"
+		],
+		"modmenu": [
+			"qorg.playtimeenhanced.integration.ModMenuIntegration"
+		]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": "${loader_compatible}",
+		"minecraft": "${minecraft_version_compatible}",
+		"java": "${java_compatible}",
+		"fabric-api": "${fabric_api_compatible}",
+		"qommons": "${qommons_version}"
+	}
+}

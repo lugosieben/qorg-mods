@@ -1,0 +1,7 @@
+{
+  "day-counter-command.name": "Day Counter Command",
+  "day-counter-command.output.day_world": "It is day %s in this world.",
+  "day-counter-command.output.day_server": "It is day %s on this server.",
+  "day-counter-command.output.not_in_world": "Join a world or server to see its day count.",
+  "day-counter-command.output.no_timeline": "This dimension has no day cycle."
+}

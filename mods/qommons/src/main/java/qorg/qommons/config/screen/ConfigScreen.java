@@ -1,5 +1,6 @@
 package qorg.qommons.config.screen;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
@@ -12,6 +13,7 @@ import java.util.List;
 public final class ConfigScreen extends Screen {
 	private static final int LIST_TOP = 42;
 	private static final int FOOTER_HEIGHT = 64;
+	private static final int INFO_LINE_HEIGHT = 14;
 	private static final int BUTTON_GAP = 4;
 	private static final int MAX_BUTTON_WIDTH = 100;
 	private static final int BUTTON_HEIGHT = 20;
@@ -20,6 +22,8 @@ public final class ConfigScreen extends Screen {
 	private final ConfigSpec spec;
 	private ConfigScreenList optionList;
 	private StringWidget status;
+	private StringWidget infoLine;
+	private Component lastInfoLine;
 	private Button applyButton;
 	private Button doneButton;
 	private Button resetButton;
@@ -38,7 +42,8 @@ public final class ConfigScreen extends Screen {
 	@Override
 	protected void init() {
 		List<ConfigScreenEntry.State> previousEntries = optionList == null ? List.of() : optionList.optionEntries().stream().map(ConfigScreenEntry::state).toList();
-		optionList = addRenderableWidget(new ConfigScreenList(minecraft, width, height, LIST_TOP, FOOTER_HEIGHT, spec, previousEntries, this::onEntryChanged));
+		int footerHeight = spec.infoLine() == null ? FOOTER_HEIGHT : FOOTER_HEIGHT + INFO_LINE_HEIGHT;
+		optionList = addRenderableWidget(new ConfigScreenList(minecraft, width, height, LIST_TOP, footerHeight, spec, previousEntries, this::onEntryChanged));
 		int titleWidth = Math.clamp(font.width(title), 1, 300);
 		StringWidget titleWidget = new StringWidget((width - titleWidth) / 2, 14, titleWidth, 20, title, font);
 		titleWidget.setMaxWidth(titleWidth);
@@ -53,9 +58,33 @@ public final class ConfigScreen extends Screen {
 		addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, _ -> cancel()).bounds(buttonX + (buttonWidth + BUTTON_GAP) * 2, buttonY, buttonWidth, BUTTON_HEIGHT).build());
 		resetButton = addRenderableWidget(Button.builder(Component.translatable("qommons.config.reset_all"), _ -> resetAll()).bounds(buttonX + (buttonWidth + BUTTON_GAP) * 3, buttonY, buttonWidth, BUTTON_HEIGHT).build());
 		int statusWidth = Math.max(1, width - 16);
-		status = addRenderableWidget(new StringWidget(8, height - 52, statusWidth, 16, Component.empty(), font));
+		if (spec.infoLine() != null) {
+			status = addRenderableWidget(new StringWidget(8, height - 52 - INFO_LINE_HEIGHT, statusWidth, 16, Component.empty(), font));
+			infoLine = addRenderableWidget(new StringWidget(8, height - 52, statusWidth, INFO_LINE_HEIGHT, Component.empty(), font));
+			lastInfoLine = null;
+			refreshInfoLine();
+		} else {
+			status = addRenderableWidget(new StringWidget(8, height - 52, statusWidth, 16, Component.empty(), font));
+			infoLine = null;
+			lastInfoLine = null;
+		}
 		status.setMaxWidth(statusWidth);
+		if (infoLine != null) infoLine.setMaxWidth(statusWidth);
 		updateButtons();
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		refreshInfoLine();
+	}
+
+	private void refreshInfoLine() {
+		if (infoLine == null) return;
+		Component current = spec.infoLine();
+		if (current == null || current.equals(lastInfoLine)) return;
+		lastInfoLine = current;
+		infoLine.setMessage(current.copy().withStyle(ChatFormatting.GRAY));
 	}
 
 	private void onEntryChanged(ConfigScreenEntry ignored) {

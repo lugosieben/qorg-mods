@@ -1,0 +1,9 @@
+{
+  "playtime-enhanced.name": "Playtime Enhanced",
+  "playtime-enhanced.config.show_tracking_note": "Show Tracking Note",
+  "playtime-enhanced.config.show_tracking_note.description": "Append a note to the command output explaining that only time while the mod is installed is counted.",
+  "playtime-enhanced.output.instance": "Total instance playtime: %s (in game: %s, in menus: %s)",
+  "playtime-enhanced.output.world": "In this world: %s",
+  "playtime-enhanced.output.server": "On this server: %s",
+  "playtime-enhanced.output.note": "Counted only while Playtime Enhanced was installed."
+}
