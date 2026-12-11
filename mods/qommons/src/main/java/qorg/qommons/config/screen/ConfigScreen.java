@@ -47,7 +47,7 @@ public final class ConfigScreen extends Screen {
 		int titleWidth = Math.clamp(font.width(title), 1, 300);
 		StringWidget titleWidget = new StringWidget((width - titleWidth) / 2, 14, titleWidth, 20, title, font);
 		titleWidget.setMaxWidth(titleWidth);
-		addRenderableOnly(titleWidget);
+		addRenderableWidget(titleWidget);
 
 		int buttonY = height - 28;
 		int buttonWidth = Math.clamp((width - 16 - BUTTON_GAP * 3) / 4, 1, MAX_BUTTON_WIDTH);

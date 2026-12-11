@@ -33,7 +33,7 @@ public final class ConfigSelectionScreen extends Screen {
 		int titleWidth = Math.clamp(font.width(title), 1, 300);
 		StringWidget titleWidget = new StringWidget((width - titleWidth) / 2, 14, titleWidth, 20, title, font);
 		titleWidget.setMaxWidth(titleWidth);
-		addRenderableOnly(titleWidget);
+		addRenderableWidget(titleWidget);
 		addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, _ -> closeToParent()).bounds(width / 2 - 50, height - 28, 100, 20).build());
 	}
 
@@ -70,13 +70,13 @@ public final class ConfigSelectionScreen extends Screen {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			int x = getX() + 2;
 			int y = getY() + 2;
 			int width = getWidth() - 4;
 			graphics.text(font, spec.displayName(), x, y + 7, 0xFFFFFFFF);
 			openButton.setRectangle(100, 20, x + width - 100, y + 2);
-			openButton.extractRenderState(graphics, mouseX, mouseY, delta);
+			openButton.extractRenderState(graphics);
 		}
 
 		@Override

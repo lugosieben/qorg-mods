@@ -40,8 +40,8 @@ public abstract class ChatComponentMixin {
 	@Shadow
 	public abstract int getLinesPerPage();
 
-	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;popMatrix()Lorg/joml/Matrix3x2fStack;", shift = At.Shift.BEFORE))
-	private void copychat$renderCopyButton(GuiGraphicsExtractor graphics, Font font, int ticks, int mouseX, int mouseY, ChatComponent.DisplayMode displayMode, boolean changeCursorOnInsertions, CallbackInfo ci) {
+	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix3x2fStack;popMatrix()Lorg/joml/Matrix3x2fStack;", shift = At.Shift.BEFORE))
+	private void copychat$renderCopyButton(GuiGraphicsExtractor graphics, Font font, int ticks, ChatComponent.DisplayMode displayMode, boolean changeCursorOnInsertions, CallbackInfo ci) {
 		if (!displayMode.foreground || !CopyChatConfig.SHOW_COPY_BUTTON.get()) return;
 
 		float scale = (float) getScale();
@@ -51,7 +51,7 @@ public abstract class ChatComponentMixin {
 		Matrix3x2f inverse = new Matrix3x2f();
 		graphics.pose().invert(inverse);
 		Vector2f localMouse = new Vector2f();
-		inverse.transformPosition((float) mouseX, (float) mouseY, localMouse);
+		inverse.transformPosition((float) graphics.mouseX(), (float) graphics.mouseY(), localMouse);
 
 		HoveredMessage hover = ChatHoverResolver.find(trimmedMessages, chatScrollbarPos, getLinesPerPage(), geo, localMouse);
 		if (hover == null) {

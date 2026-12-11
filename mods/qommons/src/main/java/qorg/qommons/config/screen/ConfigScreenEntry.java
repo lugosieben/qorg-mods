@@ -9,6 +9,7 @@ import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
 import org.jspecify.annotations.NonNull;
 import qorg.qommons.config.ConfigSpec;
 import qorg.qommons.config.value.ConfigEditorType;
@@ -165,7 +166,7 @@ final class ConfigScreenEntry extends ContainerObjectSelectionList.Entry<ConfigS
 
 
 	@Override
-	public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
+	public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 		int rowX = getX() + 2;
 		int rowY = getY() + 2;
 		int rowWidth = getWidth() - 4;
@@ -177,18 +178,23 @@ final class ConfigScreenEntry extends ContainerObjectSelectionList.Entry<ConfigS
 		int controlY = rowY + Math.max(0, (rowHeight - 20) / 2);
 		valueWidget.setRectangle(valueWidth, 20, valueX, controlY);
 		resetButton.setRectangle(RESET_WIDTH, 20, rowX + rowWidth - RESET_WIDTH, controlY);
-		valueWidget.extractRenderState(graphics, mouseX, mouseY, delta);
-		resetButton.extractRenderState(graphics, mouseX, mouseY, delta);
+		valueWidget.extractRenderState(graphics);
+		resetButton.extractRenderState(graphics);
 		if (errorMessage != null) {
 			graphics.text(Minecraft.getInstance().font, errorMessage, rowX, rowY + 22, 0xFFFF5555);
 		}
 	}
 
 	private Component fitLabel(Component label, int maxWidth) {
-		if (Minecraft.getInstance().font.width(label) <= maxWidth) return label;
-		int ellipsisWidth = Minecraft.getInstance().font.width(Component.translatable("qommons.config.ellipsis"));
-		if (maxWidth <= ellipsisWidth) return Minecraft.getInstance().font.substrByWidth(label, maxWidth).getString().isEmpty() ? Component.empty() : Minecraft.getInstance().font.substrByWidth(label, maxWidth).getString().equals(label.getString()) ? label : Component.translatable("qommons.config.ellipsis");
-		return Minecraft.getInstance().font.substrByWidth(label, maxWidth - ellipsisWidth).getString().isEmpty() ? Component.translatable("qommons.config.ellipsis") : Component.translatable("qommons.config.clipped_label", Minecraft.getInstance().font.substrByWidth(label, maxWidth - ellipsisWidth));
+		Minecraft minecraft = Minecraft.getInstance();
+		if (minecraft.font.width(label) <= maxWidth) return label;
+		int ellipsisWidth = minecraft.font.width(Component.translatable("qommons.config.ellipsis"));
+		if (maxWidth <= ellipsisWidth) {
+			String clippedText = minecraft.font.substrByWidth(label, maxWidth).getString(FormattedText.DEFAULT_MAX_ITERATION);
+			return clippedText.isEmpty() ? Component.empty() : clippedText.equals(label.getString()) ? label : Component.translatable("qommons.config.ellipsis");
+		}
+		FormattedText clippedText = minecraft.font.substrByWidth(label, maxWidth - ellipsisWidth);
+		return clippedText.getString(FormattedText.DEFAULT_MAX_ITERATION).isEmpty() ? Component.translatable("qommons.config.ellipsis") : Component.translatable("qommons.config.clipped_label", clippedText);
 	}
 
 	@Override
